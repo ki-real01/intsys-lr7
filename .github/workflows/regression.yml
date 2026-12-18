@@ -1,0 +1,27 @@
+name: regression
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-ci.txt
+      - id: tests
+        run: python -m pytest tests/test_gate.py -q --junitxml=test-results.xml
+      - name: Check committed summaries
+        if: always()
+        shell: bash
+        run: |
+          EXTRA=""
+          if [ "${{ steps.tests.outcome }}" != "success" ]; then EXTRA="--tests-failed"; fi
+          python gate.py eval/base/summary.json eval/candidate/summary.json --report ci-output/gate.md $EXTRA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-dashboard
+          path: |
+            ci-output/
+            test-results.xml
