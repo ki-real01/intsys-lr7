@@ -216,6 +216,8 @@ def main():
              "3. OpenTelemetry Traces: https://opentelemetry.io/docs/concepts/signals/traces/",
              "4. Beyer B. et al. Site Reliability Engineering. O’Reilly, 2016, глава 6."]
     (out / "REPORT.md").write_text("\n".join(text) + "\n", encoding="utf-8")
+    from interpretation import enrich_report
+    enrich_report(out, summaries, rows, stats, gates, overhead, strict)
     print("REPORT:", out.resolve(), "версии:", versions)
 
 

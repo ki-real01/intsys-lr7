@@ -30,6 +30,9 @@ for name in phases:
     metadata = root / "runs" / name / "metadata.json"
     if metadata.exists() and load(metadata).get("status") == "completed":
         print("Сохранённая серия", name, "уже completed", flush=True)
+        if name == "candidate":
+            result = compare(load("eval/base/summary.json"), load("eval/candidate/summary.json"))
+            phases.append("fixed" if result["lost"] else "second")
         continue
     print("Начата серия", name, flush=True)
     command([sys.executable, "eval.py", "--version", name, "--runs",

@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "version": "overhead_off",
+      "episodes": 10,
+      "commit": "fd0ee558862917c31b0bff838ed05e3096ff4f4e",
+      "status": "verified",
+      "mlflow_traces": 0,
+      "technical_episode_errors": 0
+    },
+    {
+      "version": "overhead_on",
+      "episodes": 10,
+      "commit": "d5a2eb12e5590edc46dc572974d5b16795b31cbc",
+      "status": "verified",
+      "mlflow_traces": 10,
+      "technical_episode_errors": 0
+    },
+    {
+      "summary": "eval\\base\\summary.json",
+      "version": "base",
+      "commit": "ea2ee02dcc6cefc0ef7b7a690ed24cffe26f5630",
+      "tasks": 30,
+      "episodes": 90,
+      "status": "verified",
+      "mlflow_traces": 90,
+      "technical_episode_errors": 0
+    },
+    {
+      "summary": "eval\\aa\\summary.json",
+      "version": "aa",
+      "commit": "c2cc78b8c3513107b4f6ddc1950b2cba52d9490f",
+      "tasks": 30,
+      "episodes": 90,
+      "status": "verified",
+      "mlflow_traces": 90,
+      "technical_episode_errors": 0
+    },
+    {
+      "summary": "eval\\candidate\\summary.json",
+      "version": "candidate",
+      "commit": "a7cb5e6a99e139bf5ac053a8299fe053cf3cc5e2",
+      "tasks": 30,
+      "episodes": 90,
+      "status": "verified",
+      "mlflow_traces": 90,
+      "technical_episode_errors": 0
+    },
+    {
+      "summary": "eval\\fixed\\summary.json",
+      "version": "fixed",
+      "commit": "5408593ee54b21906b9498e9c3c1a231228eaa40",
+      "tasks": 30,
+      "episodes": 90,
+      "status": "verified",
+      "mlflow_traces": 90,
+      "technical_episode_errors": 0
+    }
+  ],
+  "distinct_final_traces": 370,
+  "database_traces_including_debug": 371
+}

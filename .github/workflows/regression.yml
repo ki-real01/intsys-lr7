@@ -1,23 +1,42 @@
 name: regression
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      comparison:
+        description: "aa — неизменённая версия; candidate/fixed — измеренные регрессии"
+        required: true
+        type: choice
+        default: aa
+        options:
+          - aa
+          - candidate
+          - fixed
 jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements-ci.txt
       - id: tests
-        run: python -m pytest tests/test_gate.py -q --junitxml=test-results.xml
+        run: python -m pytest tests -q --junitxml=test-results.xml
+      - name: Verify measured provenance
+        run: python verify_summary.py eval/base/summary.json eval/aa/summary.json eval/candidate/summary.json eval/fixed/summary.json
       - name: Check committed summaries
         if: always()
         shell: bash
+        env:
+          COMPARISON: ${{ inputs.comparison || 'aa' }}
         run: |
           EXTRA=""
           if [ "${{ steps.tests.outcome }}" != "success" ]; then EXTRA="--tests-failed"; fi
-          python gate.py eval/base/summary.json eval/candidate/summary.json --report ci-output/gate.md $EXTRA
+          python gate.py eval/base/summary.json "eval/$COMPARISON/summary.json" --report ci-output/gate.md $EXTRA
       - uses: actions/upload-artifact@v4
         if: always()
         with:
