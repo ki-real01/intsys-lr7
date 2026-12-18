@@ -14,7 +14,7 @@ from studycore.engine import (
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", required=True, choices=["base", "aa", "candidate", "fixed", "overhead_on", "overhead_off"])
+    parser.add_argument("--version", required=True, choices=["base", "aa", "candidate", "fixed", "second", "overhead_on", "overhead_off"])
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--limit", type=int)
@@ -36,7 +36,7 @@ def main():
         raise ValueError("Цена трейсинга: один повтор")
     commit = clean_commit(args.debug)
     cfg = config()
-    transform = {"candidate": "truncate", "fixed": "marked"}.get(args.version, "base")
+    transform = {"candidate": "truncate", "fixed": "marked", "second": "short"}.get(args.version, "base")
     tracing = args.version != "overhead_off"
     tasks = inputs["dev" if args.debug or overhead else "holdout"]
     if args.limit:

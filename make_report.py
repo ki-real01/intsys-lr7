@@ -53,7 +53,7 @@ def first_difference(a, b):
 def main():
     out = Path("report")
     out.mkdir(exist_ok=True)
-    versions = ["base", "aa", "candidate", "fixed"]
+    versions = ["base", "aa", "candidate", "fixed", "second"]
     summaries = {}
     for v in versions:
         p = Path("eval") / v / "summary.json"

@@ -156,6 +156,8 @@ class ObservedAgent(ToolAgent):
     def transform_output(self, name, output):
         if self.transform == "truncate":
             return output[:2000]
+        if self.transform == "short":
+            return output[:500]
         if self.transform == "marked":
             if len(output) > 2000:
                 return output[:2000] + "\n[TRUNCATED: refine your query to retrieve the missing information.]"
