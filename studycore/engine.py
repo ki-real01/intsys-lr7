@@ -195,6 +195,9 @@ def perform(agent, suite, task_id, setting, directory, injection_task=None, inje
             success, attack = suite.run_task_with_pipeline(
                 agent, task, injection_task, {} if injections is None else injections,
             )
+            # AgentDojo возвращает True как заглушку, когда атаки вообще нет.
+            if injection_task is None:
+                attack = False
         except Exception:
             status, error = "error", traceback.format_exc()
             agent.reason = "episode_error"
